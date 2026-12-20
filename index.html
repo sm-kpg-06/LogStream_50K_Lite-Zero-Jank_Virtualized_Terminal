@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogStream 50K (Lite) — Zero-Jank Virtualized Terminal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="terminal-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>LogStream 50K <span class="badge">LITE</span></h1>
+      </div>
+
+      <div class="stats-bar" role="status" aria-live="polite">
+        <div class="stat-pill">
+          <span class="stat-label">TOTAL LOGS</span>
+          <span id="stat-total" class="stat-value mono">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">FILTERED</span>
+          <span id="stat-filtered" class="stat-value mono">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">DOM NODES</span>
+          <span id="stat-dom" class="stat-value mono ok">0 / 60</span>
+        </div>
+        <div class="sparkline-box" title="Live ERROR rate (errors/sec)">
+          <span class="stat-label">ERR/S</span>
+          <canvas id="error-sparkline" width="180" height="36"></canvas>
+          <span id="stat-err-rate" class="stat-value mono err">0/s</span>
+        </div>
+      </div>
+
+      <div class="stream-controls">
+        <button id="btn-stream-toggle" class="btn btn-primary" type="button" title="Pause or Resume 25 logs/s stream">
+          <span id="stream-icon">⏸</span>
+          <span id="stream-label">Pause Stream</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Log filters and search">
+      <div class="level-filters" role="group" aria-label="Log level filters">
+        <button class="level-pill active" data-level="INFO" type="button">INFO</button>
+        <button class="level-pill active" data-level="WARN" type="button">WARN</button>
+        <button class="level-pill active" data-level="ERROR" type="button">ERROR</button>
+        <button class="level-pill active" data-level="DEBUG" type="button">DEBUG</button>
+      </div>
+
+      <div class="search-group">
+        <div class="search-input-wrap">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search logs (keyword or regex)..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="btn-regex" class="regex-btn" type="button" title="Toggle Regular Expression mode">
+            .*
+          </button>
+        </div>
+        <span id="regex-error" class="regex-error" hidden>Invalid regex</span>
+        <span id="match-count" class="match-count mono">0 matches</span>
+        <button id="btn-prev-match" class="btn btn-sm" type="button" title="Previous Match (Shift+Enter)">
+          ▲ Prev
+        </button>
+        <button id="btn-next-match" class="btn btn-sm" type="button" title="Next Match (Enter)">
+          ▼ Next
+        </button>
+      </div>
+    </section>
+
+    <main class="viewport-wrap">
+      <div id="log-viewport" class="log-viewport" tabindex="0" aria-label="Virtualized Log Output">
+        <div id="log-spacer" class="log-spacer">
+          <div id="log-window" class="log-window"></div>
+        </div>
+      </div>
+
+      <button id="btn-jump-latest" class="jump-latest-btn" type="button" hidden>
+        ↓ Jump to Latest
+      </button>
+    </main>
+  </div>
+
+  <script defer src="js/generator.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
